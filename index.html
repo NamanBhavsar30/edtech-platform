@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillForge - Learn Anything, Master Everything</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body> 
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-rocket"></i>
+                <span>SkillForge</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="loginBtn" class="btn-login">Login</button>
+                <button id="signupBtn" class="btn-signup">Get Started</button>
+            </div>
+            <button class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Master Skills That <span class="gradient-text">Transform</span> Careers</h1>
+            <p>Join 1M+ learners mastering in-demand skills with expert instructors</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number" data-target="1000000">0</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="2500">0</div>
+                    <div class="stat-label">Courses</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="4.9">0</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn-primary btn-large explore-btn">Explore Courses</button>
+                <button class="btn-secondary btn-large demo-btn">Watch Demo</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card">💻 Web Dev</div>
+            <div class="floating-card">📱 Mobile</div>
+            <div class="floating-card">🎨 Design</div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Courses</h2>
+                <p>Start learning from top-rated instructors</p>
+            </div>
+            <div class="courses-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web Dev</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+            </div>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Hidden by default) -->
+    <section id="dashboard" class="dashboard-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Your Dashboard</h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="progress-card">
+                    <h3>My Learning Progress</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-certificate"></i>
+                        <div class="stat-value" id="certificates">0</div>
+                        <div class="stat-label">Certificates</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-value" id="hours">0</div>
+                        <div class="stat-label">Hours</div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-fire"></i>
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Streak</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-continue" id="continueBtn">Continue Learning</button>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+            <form id="loginForm" class="auth-form active">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary full-width">Login</button>
+            </form>
+            <form id="signupForm" class="auth-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary full-width">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                <p>By signing up, you agree to our <a href="#">Terms</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Preview Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content large">
+            <button class="modal-close">&times;</button>
+            <div class="course-preview">
+                <!-- Course details loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
